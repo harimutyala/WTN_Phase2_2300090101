@@ -1,0 +1,96 @@
+### Use with the VS Code "REST Client" extension. Assumes the demo profile.
+@api = http://localhost:8080/api
+
+### Login as admin
+# @name admin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@library.test", "password": "Admin@123" }
+
+###
+@token = {{admin.response.body.token}}
+
+### Register a student
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "fullName": "Test Student", "email": "test@library.test", "password": "Passw0rd1", "studentCode": "STU100" }
+
+### Books (public)
+GET {{api}}/books?q=java&availableOnly=true
+
+### Add a book
+POST {{api}}/books
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "isbn": "9781491950357", "title": "Building Microservices", "author": "Sam Newman", "categoryId": 1, "totalCopies": 2 }
+
+### Update a book
+PUT {{api}}/books/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "isbn": "9780132350884", "title": "Clean Code", "author": "Robert C. Martin", "categoryId": 1, "totalCopies": 6 }
+
+### Delete a book
+DELETE {{api}}/books/11
+Authorization: Bearer {{token}}
+
+### Users
+GET {{api}}/users?role=STUDENT
+Authorization: Bearer {{token}}
+
+### Issue a book (take ids from the two lists above)
+POST {{api}}/issues
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "bookId": 5, "studentId": 5 }
+
+### All issues / overdue only
+GET {{api}}/issues?status=OVERDUE
+Authorization: Bearer {{token}}
+
+### Return a book
+PUT {{api}}/issues/1/return
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "remarks": "Good condition" }
+
+### One student's records
+GET {{api}}/issues/student/3
+Authorization: Bearer {{token}}
+
+### Reservations
+POST {{api}}/reservations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "bookId": 4, "studentId": 4 }
+
+###
+GET {{api}}/reservations
+Authorization: Bearer {{token}}
+
+###
+PUT {{api}}/reservations/1/cancel
+Authorization: Bearer {{token}}
+
+### Fines
+GET {{api}}/fines
+Authorization: Bearer {{token}}
+
+###
+PUT {{api}}/fines/1/pay
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{api}}/dashboard/admin
+Authorization: Bearer {{token}}
+
+### Report (format = json | xlsx | pdf)
+GET {{api}}/reports/inventory?format=json
+Authorization: Bearer {{token}}

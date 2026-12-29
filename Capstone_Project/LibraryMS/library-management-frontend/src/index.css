@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+/* Light theme: warm paper background, white surfaces, navy ink, teal accent. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --color-navy-900: #172554;
+  --color-navy-800: #1e3a6e;
+  --color-navy-700: #2a4a85;
+  --color-accent: #0d9488;
+  --color-accent-dark: #0f766e;
+  --color-page: #f8f7f4;
+  --color-paper: #fdfcf9;
+}
+
+@layer base {
+  body { @apply bg-page font-sans text-slate-700 antialiased; }
+  h1, h2, h3 { @apply text-navy-900; }
+  h1, h2 { @apply font-serif tracking-tight; }
+}
+
+/* @utility (not @layer) lets one custom class build on another with @apply. */
+@utility card { @apply rounded-2xl border border-stone-200/80 bg-white p-4 shadow-[0_1px_2px_rgb(23_37_84/0.04),0_8px_24px_-16px_rgb(23_37_84/0.18)] sm:p-5; }
+@utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-accent text-white shadow-sm hover:bg-accent-dark; }
+@utility btn-navy { @apply btn bg-navy-900 text-white shadow-sm hover:bg-navy-700; }
+@utility btn-ghost { @apply btn border border-stone-300 bg-white text-slate-700 hover:bg-stone-50; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility input { @apply w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-accent focus:ring-4 focus:ring-accent/15; }
+@utility link { @apply font-medium text-accent-dark hover:underline; }
+
+@layer utilities {
+  /* Declared after the button styles so it wins over their padding. */
+  .btn-sm { padding: 0.25rem 0.7rem; font-size: 0.75rem; }
+}
+
+/* A generated book jacket: spine crease on the left, soft light across the cover. */
+.book {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.2), 0 10px 20px -8px rgb(30 25 15 / 0.45);
+}
+.book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.22) 4%, rgb(0 0 0 / 0.12) 7%, transparent 12%, rgb(255 255 255 / 0.07) 55%, rgb(0 0 0 / 0.08));
+}

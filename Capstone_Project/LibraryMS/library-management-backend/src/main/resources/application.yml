@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: library-management
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/library_db?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate        # Flyway owns the schema; Hibernate only checks it matches
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+
+# Every business rule lives here, so no numbers are hardcoded in Java.
+library:
+  time-zone: ${LIBRARY_TIME_ZONE:Asia/Kolkata}
+  borrowing:
+    max-books: ${MAX_BOOKS:3}
+    loan-days: ${LOAN_DAYS:14}
+    due-soon-days: 2
+  fine:
+    per-day: ${FINE_PER_DAY:5}
+  reservation:
+    hold-days: 3
+    max-active: 3
+  jobs:
+    daily-cron: "0 0 6 * * *"
+  upload:
+    directory: ${UPLOAD_DIR:uploads}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:library@example.com}
+  security:
+    jwt-secret: ${JWT_SECRET:}          # at least 32 characters; random per run if empty
+    jwt-expiry-minutes: ${JWT_EXPIRY_MINUTES:480}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:}              # creates the first admin if none exists
+    password: ${ADMIN_PASSWORD:}
+    name: ${ADMIN_NAME:Administrator}

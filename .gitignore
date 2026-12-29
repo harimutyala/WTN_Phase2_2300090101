@@ -1,0 +1,37 @@
+# Dependencies and generated frontend files
+node_modules/
+.angular/
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Build output
+target/
+dist/
+build/
+out/
+.gradle/
+*.jar
+*.class
+*.war
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Logs and editor files
+*.log
+logs/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS studentdb;
+GRANT ALL ON studentdb.* TO 'campus'@'%';
+CREATE DATABASE IF NOT EXISTS coursedb;
+GRANT ALL ON coursedb.* TO 'campus'@'%';
+CREATE DATABASE IF NOT EXISTS marksdb;
+GRANT ALL ON marksdb.* TO 'campus'@'%';
+CREATE DATABASE IF NOT EXISTS campusdb;
+GRANT ALL ON campusdb.* TO 'campus'@'%';
+USE studentdb;
+CREATE TABLE IF NOT EXISTS student (
+ student_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ student_name VARCHAR(255) NOT NULL,
+ department VARCHAR(255) NOT NULL,
+ email VARCHAR(255) UNIQUE NOT NULL,
+ roll_number VARCHAR(255) UNIQUE,
+ gender VARCHAR(255),
+ marks INT NOT NULL CHECK (marks BETWEEN 0 AND 100)
+);
+CREATE TABLE IF NOT EXISTS coursedb.course (
+ course_id BIGINT AUTO_INCREMENT PRIMARY KEY, course_name VARCHAR(255) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS marksdb.mark (
+ mark_id BIGINT AUTO_INCREMENT PRIMARY KEY, student_id BIGINT NOT NULL,
+ course_id BIGINT NOT NULL, score INT NOT NULL CHECK (score BETWEEN 0 AND 100)
+);

@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:library;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+library:
+  upload:
+    directory: target/test-uploads
+  security:
+    jwt-secret: ""  # JwtService generates a fresh key for this test run.
+  admin:
+    email: admin@test.local
+    password: Admin@123
